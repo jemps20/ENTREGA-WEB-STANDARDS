@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TreinaComigo — Personal Trainer | Resultados Reais</title>
+  <meta name="description" content="Treinos personalizados, acompanhamento nutricional e consultoria online para alcançar suas metas com segurança e eficiência." />
+  <style>
+    :root{
+      --bg:#fffdf8;
+      --card:#ffffff;
+      --primary:#ef5b36;
+      --accent:#ff9f68;
+      --muted:#6b6f76;
+      --radius:12px;
+      --maxw:1100px;
+      --gap:20px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#fff7f2);
+      color:#092026;
+      line-height:1.45;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px;
+      box-shadow:0 8px 24px rgba(239,91,54,0.14);
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px}
+    nav a:hover{background:rgba(239,91,54,0.06);color:var(--primary)}
+
+    /* Hero */
+    .hero{
+      display:flex;gap:24px;align-items:stretch;padding:28px;border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(255,255,255,0.8),#fff);
+      box-shadow:0 10px 30px rgba(6,10,14,0.04);
+    }
+    .hero-left{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center}
+    .eyebrow{color:var(--primary);font-weight:800;font-size:13px;letter-spacing:0.6px}
+    .hero h1{font-size:30px;margin:0;line-height:1.05}
+    .hero p{color:var(--muted);margin:0;font-size:15px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:800}
+    .btn-primary{background:var(--primary);color:white;box-shadow:0 10px 30px rgba(239,91,54,0.14)}
+    .btn-outline{background:transparent;border:2px solid rgba(239,91,54,0.09);color:var(--primary)}
+
+    .hero-right{
+      width:360px;max-width:44%;background:linear-gradient(180deg,#fff,#fffaf6);
+      border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:center;
+      box-shadow:0 10px 30px rgba(6,10,14,0.03);
+    }
+    .stat{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+
+    /* Sections */
+    section{padding:12px;border-radius:10px}
+    .cards{display:flex;gap:16px;flex-wrap:wrap}
+    .card{background:var(--card);border-radius:12px;padding:16px;flex:1;min-width:220px;box-shadow:0 8px 22px rgba(6,10,14,0.03)}
+    .card h3{margin:0 0 8px 0}
+    .small{color:var(--muted);font-size:14px}
+
+    /* Benefits */
+    .benefits{display:flex;gap:16px;flex-wrap:wrap}
+    .benefit{flex:1;min-width:200px;background:linear-gradient(180deg,#fff,#fff7f3);padding:14px;border-radius:10px;display:flex;gap:12px;align-items:flex-start}
+    .benefit .icon{width:44px;height:44px;border-radius:8px;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:16px;flex-wrap:wrap}
+    .testimonial{flex:1;min-width:220px;background:linear-gradient(180deg,#fff,#fffdfb);padding:14px;border-radius:10px;box-shadow:0 8px 18px rgba(6,10,14,0.03)}
+
+    /* Contact */
+    .contact{display:flex;gap:20px;align-items:stretch;background:linear-gradient(180deg,#fff,#fff9f6);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(6,10,14,0.03)}
+    .contact-left{flex:1;display:flex;flex-direction:column;gap:10px}
+    form{display:flex;flex-direction:column;gap:12px;width:100%}
+    label{font-weight:700;font-size:13px}
+    input,textarea,select{padding:12px;border-radius:10px;border:1px solid #f0e7e3;background:white;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:flex;gap:12px}
+    .form-row .col{flex:1;min-width:0}
+    .form-note{font-size:13px;color:var(--muted)}
+
+    footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{flex-direction:column}
+      .hero-right{max-width:100%;width:100%}
+      .contact{flex-direction:column}
+      .cards{flex-direction:column}
+      .benefits{flex-direction:column}
+      .testimonials{flex-direction:column}
+      nav{display:none}
+    }
+    @media (max-width:480px){
+      .wrap{padding:16px}
+      .hero h1{font-size:22px}
+      .logo{width:44px;height:44px;font-size:16px}
+      .btn{padding:10px 12px}
+    }
+
+    a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(239,91,54,0.12);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Ir para o topo">
+        <span class="logo">TC</span>
+        <div>
+          <div style="font-weight:900">TreinaComigo</div>
+          <div style="font-size:12px;color:var(--muted)">Personal Trainer | Transformação segura</div>
+        </div>
+      </a>
+      <nav aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato" class="btn btn-primary" style="padding:10px 14px">Quero treinar</a>
+      </nav>
+    </header>
+
+    <!-- FAIXA 1: HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div class="eyebrow">Treinos personalizados</div>
+        <h1 id="hero-title">Alcance sua melhor forma com acompanhamento profissional</h1>
+        <p>Programas de treino personalizados, plano nutricional e suporte online para resultados sustentáveis, sem lesões e com rotina que cabe na sua vida.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contato">Agendar avaliação</a>
+          <a class="btn btn-outline" href="#servicos">Conhecer planos</a>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Resumo rápido">
+        <div style="font-weight:800">Rápido resumo</div>
+        <div class="stat"><span>+150</span><span class="small">Alunos satisfeitos</span></div>
+        <div class="stat"><span>12 semanas</span><span class="small">Programa médio de transformação</span></div>
+        <div class="stat"><span>Online + Presencial</span><span class="small">Atendimento híbrido</span></div>
+      </aside>
+    </section>
+
+    <!-- FAIXA 2: SOBRE -->
+    <section id="sobre" aria-labelledby="sobre-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h2 id="sobre-title">Quem sou</h2>
+          <p class="small"><strong>João Silva</strong>, Personal Trainer formado, especialista em treinamento funcional e reabilitação, com mais de 8 anos de experiência ajudando pessoas a perder gordura, ganhar força e melhorar qualidade de vida.</p>
+        </div>
+        <div style="width:320px;min-width:220px">
+          <div style="background:linear-gradient(135deg,#fff,#fff7f0);padding:14px;border-radius:12px;box-shadow:0 8px 16px rgba(6,10,14,0.03)">
+            <strong>Avaliação inicial gratuita</strong>
+            <div class="small">Avaliação física e objetivo; plano inicial sem compromisso.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA 3: SERVIÇOS -->
+    <section id="servicos" aria-labelledby="servicos-title">
+      <h2 id="servicos-title">Planos e serviços</h2>
+      <div class="cards" role="list">
+        <article class="card" role="listitem" aria-labelledby="s1">
+          <h3 id="s1">Treino Presencial</h3>
+          <div class="small">Aulas personalizadas no estúdio; foco em técnica, progressão e segurança.</div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="s2">
+          <h3 id="s2">Treino Online</h3>
+          <div class="small">Programa individual com vídeos, check-ins semanais e ajuste de cargas à distância.</div>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="s3">
+          <h3 id="s3">Nutrição e Suporte</h3>
+          <div class="small">Plano alimentar prático, reeducação e monitoramento para maximizar resultados.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAIXA 4: VANTAGENS E BENEFÍCIOS -->
+    <section id="vantagens" aria-labelledby="vantagens-title">
+      <h2 id="vantagens-title">Vantagens de treinar comigo</h2>
+      <div class="benefits">
+        <div class="benefit">
+          <div class="icon">1</div>
+          <div>
+            <strong>Resultados mensuráveis</strong>
+            <div class="small">Medições, fotos e metas trimestrais para acompanhar progresso.</div>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="icon">2</div>
+          <div>
+            <strong>Plano prático</strong>
+            <div class="small">Treinos adaptados à sua rotina e equipamento disponível.</div>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="icon">3</div>
+          <div>
+            <strong>Suporte contínuo</strong>
+            <div class="small">Ajustes semanais, mensagens e orientações para evitar estagnação.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA 5: DEPOIMENTOS -->
+    <section id="depoimentos" aria-labelledby="depoimentos-title">
+      <h2 id="depoimentos-title">Depoimentos</h2>
+      <div class="testimonials">
+        <figure class="testimonial">
+          <blockquote style="margin:0 0 8px 0">"Em 4 meses perdi 10kg com treinos eficientes e alimentação prática. Excelente acompanhamento."</blockquote>
+          <figcaption class="small"><strong>Ana — 34 anos</strong></figcaption>
+        </figure>
+
+        <figure class="testimonial">
+          <blockquote style="margin:0 0 8px 0">"Melhorei dores na lombar e recuperei mobilidade. Treinos seguros e progressivos."</blockquote>
+          <figcaption class="small"><strong>Pedro — 45 anos</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FAIXA 6: CHAMADA PARA AÇÃO / FORMULÁRIO -->
+    <section id="contato" aria-labelledby="contato-title">
+      <h2 id="contato-title">Agende sua avaliação gratuita</h2>
+      <div class="contact" role="region" aria-label="Formulário de contato">
+        <div class="contact-left">
+          <p style="margin:0 0 8px 0"><strong>Primeira avaliação sem custos.</strong> Conte suas metas e histórico; eu retorno com plano e valores em até 48 horas úteis.</p>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li>Planos mensais e pacotes trimestrais</li>
+            <li>Atendimento presencial em estúdio ou online</li>
+            <li>Acompanhamento nutricional opcional</li>
+          </ul>
+          <div class="form-note">Campos com * são obrigatórios</div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); handleSubmit(this)" aria-label="Formulário de avaliação">
+          <div class="form-row">
+            <div class="col">
+              <label for="nome">Nome *</label>
+              <input id="nome" name="nome" required placeholder="Seu nome" />
+            </div>
+            <div class="col">
+              <label for="idade">Idade</label>
+              <input id="idade" name="idade" type="number" min="12" max="120" placeholder="Ex: 34" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="col">
+              <label for="email">E-mail *</label>
+              <input id="email" name="email" type="email" required placeholder="seu@exemplo.com" />
+            </div>
+            <div class="col">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" placeholder="+55 (11) 9xxxx-xxxx" />
+            </div>
+          </div>
+
+          <div>
+            <label for="objetivo">Objetivo principal *</label>
+            <select id="objetivo" name="objetivo" required>
+              <option value="">Selecione</option>
+              <option>Emagrecimento</option>
+              <option>Hipertrofia</option>
+              <option>Melhora de condicionamento</option>
+              <option>Reabilitação / dor</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mensagem">Mais informações (lesões, limitações, rotina) *</label>
+            <textarea id="mensagem" name="mensagem" required placeholder="Descreva seu histórico, restrições e disponibilidade"></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+            <button type="submit" class="btn btn-primary">Enviar avaliação</button>
+            <button type="reset" class="btn btn-outline" aria-label="Limpar formulário">Limpar</button>
+          </div>
+          <div id="form-feedback" class="small" style="display:none;color:green">Avaliação enviada (simulação). Obrigado!</div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <strong>TreinaComigo</strong> — Personal Trainer</div>
+      <div class="small">Atendimento em horário comercial · Treinos online e presenciais</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simulação de envio (substituir por integração real)
+    function handleSubmit(form){
+      const feedback = document.getElementById('form-feedback');
+      const nome = form.nome.value.trim();
+      const email = form.email.value.trim();
+      const objetivo = form.objetivo.value;
+      const msg = form.mensagem.value.trim();
+      if(!nome || !email || !objetivo || !msg){
+        alert('Preencha os campos obrigatórios: nome, e-mail, objetivo e mais informações.');
+        return;
+      }
+      feedback.style.display = 'block';
+      setTimeout(() => { feedback.style.display = 'none'; form.reset(); }, 2400);
+      // Em produção: enviar via fetch('/api/leads', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({...}) })
+    }
+  </script>
+</body>
+</html>
